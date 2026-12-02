@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   youtube-refresh:
-    if: github.event_name == 'schedule' || contains(github.event.head_commit.message, '[youtube-refresh]')
+    if: github.event_name == 'schedule' || contains(github.event.head_commit.message, '[youtube-refresh]') || contains(github.event.head_commit.message, '[advent-refresh]')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -59,12 +59,15 @@ jobs:
           tar -xf published-artifact/artifact.tar -C published
           test -s published/index.html
       - name: Prepare Python for YouTube upload discovery
+        if: "!contains(github.event.head_commit.message, '[advent-refresh]')"
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install public-channel metadata reader
+        if: "!contains(github.event.head_commit.message, '[advent-refresh]')"
         run: python -m pip install --disable-pip-version-check yt-dlp
       - name: Prepare the latest channel sections
+        if: "!contains(github.event.head_commit.message, '[advent-refresh]')"
         run: |
           unzip -q mariasm-site.zip -d source
           cp -R updates/. source/mariasm-site/
@@ -73,10 +76,21 @@ jobs:
           node source/mariasm-site/scripts/postbuild-refresh-watch.mjs
           node source/mariasm-site/scripts/refresh-published-youtube.mjs published source/mariasm-site/docs source/mariasm-site/content/site.json
       - name: Verify every published page and local link
+        if: "!contains(github.event.head_commit.message, '[advent-refresh]')"
         run: |
           mv source/mariasm-site/docs source/mariasm-site/generated-docs
           mv published source/mariasm-site/docs
           node source/mariasm-site/scripts/check.mjs
+      - name: Add or retain the Advent calendar on the published homepage
+        run: |
+          node --check updates/scripts/postbuild-advent.mjs
+          if [ -f published/index.html ]; then
+            node updates/scripts/postbuild-advent.mjs published
+            mkdir -p source/mariasm-site
+            mv published source/mariasm-site/docs
+          else
+            node updates/scripts/postbuild-advent.mjs source/mariasm-site/docs
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload the refreshed published website
@@ -112,7 +126,7 @@ jobs:
           PAGES_ARTIFACT_ID: ${{ steps.pages_artifact.outputs.artifact_id }}
         run: node updates/scripts/publish-pages-rest.mjs
   deploy:
-    if: github.event_name != 'schedule' && !contains(github.event.head_commit.message, '[youtube-refresh]')
+    if: github.event_name != 'schedule' && !contains(github.event.head_commit.message, '[youtube-refresh]') && !contains(github.event.head_commit.message, '[advent-refresh]')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -478,6 +492,10 @@ jobs:
           }
           console.log('Verified Press Play newest-first:',ids.join(', '),'without duplicate section; filters retained');
           JS
+      - name: Add the Advent calendar below the Christmas Food Special
+        run: |
+          node --check source/mariasm-site/scripts/postbuild-advent.mjs
+          node source/mariasm-site/scripts/postbuild-advent.mjs
       - name: Check pages and local links
         run: node source/mariasm-site/scripts/check.mjs
       - name: Optimize website photos before Pages upload
