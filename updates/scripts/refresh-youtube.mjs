@@ -17,9 +17,23 @@ const labels = {shopping:'Shopping finds', beauty:'Beauty & fragrance', accessor
 const duration = seconds => Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0') : '';
 
 async function readTab(tab) {
-  try { return await readPublicChannelTab(handle, tab); }
-  catch (error) {
-    console.log('[YouTube refresh] Public tab reader unavailable for ' + tab + ': ' + error.message);
+  let error;
+  let partial = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const result = await readPublicChannelTab(handle, tab);
+      if (result.popular) return result;
+      partial = result;
+      console.warn('[YouTube refresh] Popular order unavailable for ' + tab + ' on attempt ' + attempt);
+    } catch (failure) {
+      error = failure;
+      console.warn('[YouTube refresh] Public tab reader attempt ' + attempt + ' failed for ' + tab + ': ' + failure.message);
+    }
+    if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 2000 * attempt));
+  }
+  if (partial) return partial;
+  {
+    console.log('[YouTube refresh] Public tab reader unavailable for ' + tab + ': ' + (error?.message || 'Unknown error'));
     try {
       const {stdout} = await exec('yt-dlp', ['--flat-playlist','--playlist-end','40','--dump-json','--ignore-errors','--no-warnings','--socket-timeout','12','--retries','1',handle + '/' + tab], {timeout:90000,maxBuffer:6*1024*1024});
       const entries = new Map();
@@ -47,6 +61,12 @@ function classify(video, prior) {
 }
 
 const [videos, shorts] = await Promise.all(['videos', 'shorts'].map(readTab));
+if (!videos || !shorts) {
+  throw Error('YouTube synchronization incomplete: ' + [!videos && 'Videos', !shorts && 'Shorts'].filter(Boolean).join(', ') + '. Existing published website retained; no stale collections marked as refreshed.');
+}
+if (!videos.popular || !shorts.popular) {
+  console.warn('[YouTube refresh] Ranking not freshly verified: ' + [!videos.popular && 'Videos', !shorts.popular && 'Shorts'].filter(Boolean).join(', ') + '. Do not treat retained rankings as current.');
+}
 if (videos) {
   research.latest = videos.latest.slice(0, 10);
   research.latestCheckedOn = today;
@@ -100,9 +120,9 @@ if (shorts) {
     site.shortsPopularVerifiedOn = today;
   }
 }
-if (videos || shorts) {
+if (videos && shorts) {
   if (videos?.popular && shorts?.popular) research.checkedOn = today;
   fs.writeFileSync(researchFile, JSON.stringify(research, null, 2) + '\n');
   fs.writeFileSync(file, JSON.stringify(site, null, 2) + '\n');
-  console.log('[YouTube refresh] All home collections refreshed. Video:', site.newVideos[0], '; Short:', site.shortsLatest[0].id, '; checked:', today);
+  console.log('[YouTube refresh] Latest collections refreshed. Video:', site.newVideos[0], '; Short:', site.shortsLatest[0].id, '; checked:', today, '; video ranking:', videos.popular ? 'verified' : 'retained', '; Shorts ranking:', shorts.popular ? 'verified' : 'retained');
 }
