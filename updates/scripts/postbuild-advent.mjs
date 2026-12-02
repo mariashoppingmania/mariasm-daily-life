@@ -13,7 +13,7 @@ const food=/<section\b[^>]*\bid="mariasm-christmas-food-news"[^>]*>[\s\S]*?<\/se
 assert(food.test(clean),'Christmas Food Special anchor missing');
 const result=clean.replace(food,m=>m+'\n'+section);
 assert.equal((result.match(/id="ms-advent-calendar"/g)||[]).length,1);
-const ids=[...section.matchAll(/data-advent-day="(\d+)"/g)].map(m=>Number(m[1]));
+const ids=[...section.matchAll(/<button\b[^>]*\bdata-advent-day="(\d+)"/g)].map(m=>Number(m[1]));
 assert.deepEqual(ids,Array.from({length:24},(_,i)=>i+1));
 new vm.Script(section.match(/<script>([\s\S]*?)<\/script>/)[1]);
 assert.equal(result.replace('\n'+section,''),clean,'Existing homepage unexpectedly altered');
