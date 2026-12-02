@@ -14,4 +14,5 @@ for(const marker of ['id="mariasm-christmas-food-news"','christmas-food/index.ht
 }
 fs.writeFileSync(home,cleaned);
 fs.rmSync(path.join(docs,'assets','mariasm-festive-parcels'),{recursive:true,force:true});
+assert(!fs.existsSync(path.join(docs,'assets','mariasm-festive-parcels')),'Retired parcel assets remain');
 console.log('Retired Advent calendar and its local images removed. Food Special, Gift Guide and other homepage content preserved.');
