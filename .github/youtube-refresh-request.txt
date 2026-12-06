@@ -22,3 +22,5 @@ Manual YouTube publication refresh requests for Maria Shopping.
 2026-12-03T18:46:20.896Z — User-requested refresh of homepage Videos, latest and popular Shorts, channel spotlight, Press Play, rankings and topic rows. Check published pages and local links; retain all editorial sections, original photographs, Christmas decorations and the working Advent calendar.
 
 2026-12-04T14:49:43.678Z — User-requested refresh of all homepage Videos and Shorts, explicitly including uploads added on 4 December 2026. Refresh channel spotlight, newest and popular collections, Press Play and topic rows; verify published pages and local links.
+
+2026-12-06T17:26:55.110Z — User-requested refresh of the latest public Videos and Shorts on 6 December 2026: homepage spotlight, latest and popular collections, Press Play and topic rows. Verify published pages and local links; retain all 20 unmodified owner photographs, Christmas decorations and the working Advent calendar.
