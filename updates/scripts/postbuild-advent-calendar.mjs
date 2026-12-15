@@ -38,6 +38,15 @@ export function addCalendar(docs) {
   // Replacement markers make repeated daily refreshes idempotent.
   html = html.replace(/\n?<!-- mariasm-advent-2026:start -->[\s\S]*?<!-- mariasm-advent-2026:end -->\n?/g, '');
   assert(!html.includes('id="mariasm-advent-2026"'), 'Unmarked duplicate calendar');
+  // Keep the quick routes outside YouTube's generated spotlight so refreshes
+  // can replace the spotlight without losing navigation.
+  const quick = /\n?<nav\b[^>]*\bid="mariasm-quick-watch"[^>]*>[\s\S]*?<\/nav>\n?/g;
+  html = html.replace(quick, '');
+  const channel = /<section\b[^>]*\bid="channel"[^>]*>/;
+  if (channel.test(html) && ['new','shorts-new','most-watched'].every(id => html.includes('id="' + id + '"'))) {
+    html = html.replace(channel, match => '<nav class="wrap shorts-jumps" id="mariasm-quick-watch" aria-label="Jump to MariaSM video collections"><a class="text-link" href="#new">Latest videos ↓</a><a class="text-link" href="#shorts-new">Latest Shorts ↓</a><a class="text-link" href="#most-watched">Most watched videos ↓</a></nav>\n' + match);
+    assert.equal((html.match(/id="mariasm-quick-watch"/g) || []).length, 1, 'Expected one video shortcut bar');
+  }
   const food = /<section\b[^>]*\bid="mariasm-christmas-food-news"[^>]*>[\s\S]*?<\/section>/;
   assert(food.test(html), 'Food Special section is required as the calendar anchor');
   html = html.replace(food, match => match + '\n' + calendarMarkup() + '\n');
