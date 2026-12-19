@@ -44,7 +44,7 @@ export function addCalendar(docs) {
   html = html.replace(quick, '');
   const channel = /<section\b[^>]*\bid="channel"[^>]*>/;
   if (channel.test(html) && ['new','shorts-new','most-watched'].every(id => html.includes('id="' + id + '"'))) {
-    html = html.replace(channel, match => '<nav class="wrap shorts-jumps" id="mariasm-quick-watch" aria-label="Jump to MariaSM video collections"><a class="text-link" href="#new">Latest videos ↓</a><a class="text-link" href="#shorts-new">Latest Shorts ↓</a><a class="text-link" href="#most-watched">Most watched videos ↓</a></nav>\n' + match);
+    html = html.replace(channel, match => '<nav class="wrap shorts-jumps" id="mariasm-quick-watch" aria-label="Jump to MariaSM video collections"><a class="text-link" href="#new">Latest videos ↓</a><a class="text-link" href="#shorts-new">Latest Shorts ↓</a><a class="text-link" href="#most-watched">Most watched videos ↓</a><a class="text-link" href="#mariasm-advent-2026">Advent calendar ↑</a></nav>\n' + match);
     assert.equal((html.match(/id="mariasm-quick-watch"/g) || []).length, 1, 'Expected one video shortcut bar');
   }
   const food = /<section\b[^>]*\bid="mariasm-christmas-food-news"[^>]*>[\s\S]*?<\/section>/;
