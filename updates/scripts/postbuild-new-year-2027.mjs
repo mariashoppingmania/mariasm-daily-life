@@ -13,19 +13,21 @@ export function countdown(now){
 const css=`/* MariaSM — Midnight in gold */
 html{--ms-ny-gold:#d9b36b}
 .ms-newyear-line{height:4px;background:linear-gradient(90deg,#222337,#b99452,#f7e5b3,#b99452,#222337);pointer-events:none}
-.ms-ny-hero{box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;text-align:center;max-width:1220px;margin:22px auto 28px;padding:clamp(32px,5vw,68px) clamp(17px,5vw,68px);border:1px solid #bd9757;border-radius:26px;color:#fff4db;background:radial-gradient(ellipse at 50% 108%,#69516a 0%,transparent 57%),radial-gradient(circle at 8% 12%,#53445a,transparent 36%),linear-gradient(132deg,#161725,#292338 50%,#171d2d);box-shadow:0 20px 56px #22213231}
-.ms-ny-hero>*:not(.ms-ny-sky){position:relative;z-index:1}
-.ms-ny-eyebrow{font:700 11px/1.5 system-ui;letter-spacing:.23em;text-transform:uppercase;color:#f5d490;margin:0 0 12px}
-.ms-ny-hero h2{font:400 clamp(36px,6vw,78px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0;color:#ffefce;text-wrap:balance}
+.ms-ny-hero{box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;text-align:center;max-width:1220px;margin:16px auto 20px;padding:clamp(18px,2.4vw,30px) clamp(16px,3vw,38px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,38px);border:1px solid #bd9757;border-radius:20px;color:#fff4db;background:radial-gradient(ellipse at 50% 108%,#69516a 0%,transparent 57%),radial-gradient(circle at 8% 12%,#53445a,transparent 36%),linear-gradient(132deg,#161725,#292338 50%,#171d2d);box-shadow:0 10px 24px #22213225}
+.ms-ny-hero>*:not(.ms-ny-sky){position:relative;z-index:1;min-width:0}
+.ms-ny-message{text-align:left}
+.ms-ny-timer{text-align:center}
+.ms-ny-eyebrow{font:700 11px/1.5 system-ui;letter-spacing:.23em;text-transform:uppercase;color:#f5d490;margin:0 0 7px}
+.ms-ny-hero h2{font:400 clamp(26px,3.35vw,44px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0;color:#ffefce;text-wrap:balance}
 .ms-ny-hero h2 em{font-weight:400;color:#ffe0a2}
-.ms-ny-hero .ms-ny-copy{font:400 clamp(14px,1.65vw,18px)/1.7 system-ui;max-width:650px;margin:18px auto 24px;color:#f1e2d9}
-.ms-ny-year{font:400 clamp(24px,4.1vw,48px)/1 Georgia,serif;color:#f7d28a;margin:22px 0}
-.ms-ny-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.5vw,15px);max-width:680px;margin:0 auto 16px}
-.ms-ny-clock>div{min-width:0;padding:16px 3px 13px;border:1px solid #efd59b58;border-radius:14px;background:#fff3dd0d;box-shadow:inset 0 1px 0 #fff2}
-.ms-ny-clock strong{display:block;color:#fff4db;font:600 clamp(26px,5vw,53px)/1.12 system-ui;font-variant-numeric:tabular-nums}
-.ms-ny-clock span{display:block;margin-top:8px;color:#e8c581;font:700 clamp(9px,1.3vw,12px)/1.3 system-ui;text-transform:uppercase;letter-spacing:.06em}
+.ms-ny-hero .ms-ny-copy{font:400 clamp(13px,1.25vw,15px)/1.5 system-ui;max-width:500px;margin:9px 0 0;color:#f1e2d9}
+.ms-ny-year{font:400 clamp(19px,2.5vw,26px)/1 Georgia,serif;color:#f7d28a;margin:0 0 9px}
+.ms-ny-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,.9vw,10px);max-width:480px;margin:0 auto 8px}
+.ms-ny-clock>div{min-width:0;padding:9px 2px 8px;border:1px solid #efd59b58;border-radius:10px;background:#fff3dd0d;box-shadow:inset 0 1px 0 #fff2}
+.ms-ny-clock strong{display:block;color:#fff4db;font:600 clamp(23px,3.2vw,37px)/1.05 system-ui;font-variant-numeric:tabular-nums}
+.ms-ny-clock span{display:block;margin-top:4px;color:#e8c581;font:700 clamp(9px,1vw,11px)/1.3 system-ui;text-transform:uppercase;letter-spacing:.06em}
 .ms-ny-note{font:400 12px/1.5 system-ui;color:#e8d8c6;margin:0}
-.ms-ny-status{font:500 15px/1.6 system-ui;color:#f7d28a;margin:16px 0 0}
+.ms-ny-status{font:500 12px/1.4 system-ui;color:#f7d28a;margin:5px 0 0}
 .ms-ny-sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
 .ms-ny-sky .burst{animation:ms-ny-shimmer 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 .ms-ny-sky .burst:nth-of-type(even){animation-delay:-2.2s}
@@ -34,20 +36,22 @@ html{--ms-ny-gold:#d9b36b}
 .ms-ny-footer strong{color:#704c27}.ms-ny-footer span{color:#a67b33;margin:0 8px}
 .ms-ny-hero:focus-within{outline:2px solid #d9b36b}
 @media(max-width:1260px){.ms-ny-hero,.ms-ny-footer{margin-left:14px;margin-right:14px}}
-@media(max-width:520px){.ms-ny-hero{margin:12px 10px 24px;border-radius:19px;padding:28px 13px}.ms-ny-clock>div{border-radius:9px;padding:12px 2px}.ms-ny-sky{opacity:.32}.ms-ny-footer{margin:20px 10px}}
+@media(max-width:760px){.ms-ny-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 14px}.ms-ny-message{text-align:center}.ms-ny-hero .ms-ny-copy{margin:7px auto 0}.ms-ny-clock strong{font-size:clamp(24px,5vw,34px)}}
+@media(max-width:520px){.ms-ny-hero{margin:10px 10px 16px;border-radius:14px;padding:14px 11px}.ms-ny-clock>div{border-radius:8px;padding:8px 1px}.ms-ny-sky{opacity:.32}.ms-ny-footer{margin:20px 10px}}
 @media(prefers-reduced-motion:reduce){.ms-ny-sky .burst{animation:none}}
 `;
-const sky=`<svg class="ms-ny-sky" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><g id="ms-ny-burst" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M0-29V-72 M0 29V72 M-29 0H-72 M29 0H72 M-20-20L-51-51 M20 20L51 51 M20-20L51-51 M-20 20L-51 51 M-10-25L-26-63 M10 25L26 63 M25-10L63-26 M-25 10L-63 26" stroke-width="1.7"/><circle r="83" stroke-dasharray="1 17" stroke-width="3"/><circle r="13" stroke-dasharray="1 6" stroke-width="2"/></g></defs><g class="burst" color="#f4d18c"><use href="#ms-ny-burst" x="125" y="100"/></g><g class="burst" color="#edc0b9"><use href="#ms-ny-burst" x="886" y="125"/></g><g class="burst" color="#cabbe7"><use href="#ms-ny-burst" x="70" y="410"/></g><g class="burst" color="#f4d18c"><use href="#ms-ny-burst" x="928" y="420"/></g><g fill="#fbe8b6"><circle cx="254" cy="68" r="2"/><circle cx="725" cy="80" r="2.5"/><circle cx="280" cy="428" r="2"/><circle cx="764" cy="398" r="2"/><circle cx="813" cy="250" r="2"/><circle cx="186" cy="300" r="2"/></g></svg>`;
+const sky=`<svg class="ms-ny-sky" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><g id="ms-ny-burst" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M0-29V-72 M0 29V72 M-29 0H-72 M29 0H72 M-20-20L-51-51 M20 20L51 51 M20-20L51-51 M-20 20L-51 51 M-10-25L-26-63 M10 25L26 63 M25-10L63-26 M-25 10L-63 26" stroke-width="1.7"/><circle r="83" stroke-dasharray="1 17" stroke-width="3"/><circle r="13" stroke-dasharray="1 6" stroke-width="2"/></g></defs><g class="burst" color="#f4d18c"><use href="#ms-ny-burst" x="125" y="55"/></g><g class="burst" color="#edc0b9"><use href="#ms-ny-burst" x="886" y="55"/></g><g class="burst" color="#cabbe7"><use href="#ms-ny-burst" x="70" y="205"/></g><g class="burst" color="#f4d18c"><use href="#ms-ny-burst" x="928" y="210"/></g><g fill="#fbe8b6"><circle cx="254" cy="68" r="2"/><circle cx="725" cy="80" r="2.5"/><circle cx="280" cy="218" r="2"/><circle cx="764" cy="198" r="2"/><circle cx="813" cy="250" r="2"/><circle cx="186" cy="180" r="2"/></g></svg>`;
 const hero=`${start}
 <section class="ms-ny-hero" id="mariasm-new-year-2027" aria-labelledby="ms-ny-title">${sky}
-<p class="ms-ny-eyebrow">MariaSM · New Year's Edition</p>
-<h2 id="ms-ny-title">Farewell Christmas.<br><em>Hello, 2027!</em></h2>
-<p class="ms-ny-copy">The Christmas lights may fade, but the warmth stays with us. Thank you for sharing the little joys, discoveries and everyday moments of 2026. Let's welcome a beautiful new year together.</p>
+<div class="ms-ny-message"><p class="ms-ny-eyebrow">MariaSM · New Year's Edition</p>
+<h2 id="ms-ny-title">Farewell Christmas. <em>Hello, 2027!</em></h2>
+<p class="ms-ny-copy">Thank you for sharing the little joys of 2026. May the warmth of Christmas stay with us as we welcome a beautiful new year.</p></div>
+<div class="ms-ny-timer">
 <div class="ms-ny-year" aria-hidden="true">2026 <span>✦</span> 2027</div>
 <div class="ms-ny-clock" role="timer" aria-label="Time remaining until New Year in Italy">${['Days','Hours','Minutes','Seconds'].map((label,i)=>'<div><strong data-ny-part="'+i+'">--</strong><span>'+label+'</span></div>').join('')}</div>
 <p class="ms-ny-note">Midnight in Italy · 1 January 2027 · CET (UTC+1)</p>
 <p class="ms-ny-status" id="ms-ny-status" role="status">A new chapter is almost here.</p>
-<noscript><p class="ms-ny-note">Enable JavaScript for the live countdown.</p></noscript>
+<noscript><p class="ms-ny-note">Enable JavaScript for the live countdown.</p></noscript></div>
 </section>
 <script id="ms-ny-script">(()=>{'use strict';const target=${JSON.stringify(target)};${countdown.toString().replace('function countdown','function countdown')}const root=document.getElementById('mariasm-new-year-2027');if(!root)return;const digits=[...root.querySelectorAll('[data-ny-part]')],status=root.querySelector('#ms-ny-status'),heading=root.querySelector('#ms-ny-title');let announced=false;function tick(){const state=countdown(Date.now());digits.forEach((node,i)=>node.textContent=String(state.values[i]).padStart(2,'0'));if(state.done&&!announced){announced=true;heading.textContent='Happy New Year, 2027!';status.textContent='May this new year bring you health, happiness and beautiful little moments. With love, MariaSM.';root.querySelector('.ms-ny-clock').setAttribute('aria-label','New Year has arrived');}return state.done;}if(!tick()){const timer=setInterval(()=>{if(tick())clearInterval(timer)},250);}})();</script>
 ${end}`;
@@ -64,7 +68,7 @@ export function decorate(html,rel){
     .replace(/<div class="ms-newyear-line" aria-hidden="true"><\/div>/g,'');
   const prefix='../'.repeat(rel.split('/').length-1);
   assert(/<\/head>/i.test(out),'Missing head: '+rel);
-  out=out.replace(/<\/head>/i,'<link rel="stylesheet" href="'+prefix+'assets/new-year-2027.css?v=20261225"></head>');
+  out=out.replace(/<\/head>/i,'<link rel="stylesheet" href="'+prefix+'assets/new-year-2027.css?v=20261225-compact"></head>');
   out=out.replace(/(<body\b[^>]*>)/i,'$1<div class="ms-newyear-line" aria-hidden="true"></div>');
   out=out.replace(/<footer\b/i,footer+'<footer');
   if(rel==='index.html'){
