@@ -70,7 +70,7 @@ export function decorate(html,rel){
   if(rel==='index.html'){
     out=out.replace(/<nav\b[^>]*\bid="mariasm-quick-watch"[^>]*>[\s\S]*?<\/nav>\n?/g,'');
     assert(/<main\b[^>]*\bid="main"[^>]*>/i.test(out),'Missing homepage entrance');
-    out=out.replace(/(<main\b[^>]*\bid="main"[^>]*>)/i,'$1\n'+hero+'\n');
+    out=out.replace(/(<main\b[^>]*\bid="main"[^>]*>)\s*/i,'$1\n'+hero+'\n');
     if(['new','shorts-new','most-watched','shorts-most-watched'].every(id=>out.includes('id="'+id+'"'))){
       out=out.replace(/<section\b[^>]*\bid="channel"[^>]*>/,m=>quick+'\n'+m);
     }
