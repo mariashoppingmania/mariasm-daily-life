@@ -96,10 +96,10 @@ jobs:
           else
             node updates/scripts/cleanup-retired-home.mjs source/mariasm-site/docs
           fi
-      - name: Install and verify the working Advent calendar
+      - name: Install and verify the New Year 2027 edition
         run: |
-          node --test updates/scripts/advent-calendar/calendar.test.mjs
-          node updates/scripts/postbuild-advent-calendar.mjs source/mariasm-site/docs
+          node --test updates/scripts/new-year-2027.test.mjs
+          node updates/scripts/postbuild-new-year-2027.mjs source/mariasm-site/docs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload the refreshed published website
@@ -550,10 +550,10 @@ jobs:
               after += src.stat().st_size
           print(f'Optimized {changed} images; bytes {before:,} -> {after:,} (saved {(before-after)/1048576:.1f} MiB)')
           PYOPT
-      - name: Install and verify the working Advent calendar
+      - name: Install and verify the New Year 2027 edition
         run: |
-          node --test updates/scripts/advent-calendar/calendar.test.mjs
-          node updates/scripts/postbuild-advent-calendar.mjs source/mariasm-site/docs
+          node --test updates/scripts/new-year-2027.test.mjs
+          node updates/scripts/postbuild-new-year-2027.mjs source/mariasm-site/docs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload website only
