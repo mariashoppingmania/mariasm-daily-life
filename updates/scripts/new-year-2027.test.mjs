@@ -17,4 +17,18 @@ test('retire only seasonal dressing and preserve sections',()=>{
  assert(out.includes('href="#shorts-new"'));
  assert(out.indexOf('id="mariasm-new-year-2027"')<out.indexOf('id="mariasm-christmas-food-news"'));
  const script=out.match(/<script id="ms-ny-script">([\s\S]*?)<\/script>/)[1];new Function(script);
+ assert.equal((out.match(/class="ms-ny-explosion"/g)||[]).length,11);
+ assert.equal((out.match(/class="ms-ny-launch"/g)||[]).length,11);
+ assert.equal((out.match(/class="ms-ny-embers"/g)||[]).length,11);
+ assert(out.includes('20261225-fireworks'));
+ assert(out.includes('Pause fireworks'));
+ // Run the real inline logic with a minimal DOM to verify pause/resume and the live timer.
+ const digits=Array.from({length:4},()=>({textContent:''}));
+ let click,paused=false;const motion={hidden:true,addEventListener:(type,fn)=>{assert.equal(type,'click');click=fn;}};
+ const heading={},status={},clock={setAttribute(){}};
+ const root={querySelector:s=>({'.ms-ny-motion':motion,'#ms-ny-title':heading,'#ms-ny-status':status,'.ms-ny-clock':clock}[s]),querySelectorAll:()=>digits,classList:{toggle:key=>{assert.equal(key,'ms-ny-paused');paused=!paused;return paused;}}};
+ const date={now:()=>Date.parse('2026-12-31T23:59:59+01:00'),parse:Date.parse};
+ const run=new Function('document','Date','setInterval','clearInterval',script);run({getElementById:()=>root},date,()=>1,()=>{});
+ assert.equal(motion.hidden,false);assert.deepEqual(digits.map(d=>d.textContent),['00','00','00','01']);
+ click();assert.equal(paused,true);assert.equal(motion.textContent,'Resume fireworks');click();assert.equal(paused,false);assert.equal(motion.textContent,'Pause fireworks');
 });
