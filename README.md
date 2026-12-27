@@ -10,6 +10,6 @@ Download and extract `mariasm-site.zip`. It contains all editable source files, 
 
 The workflow in `.github/workflows/pages.yml` extracts the source archive, generates the static pages, checks local links and publishes only the website files to GitHub Pages. To publish an update, replace the archive with the updated project, keeping its top-level `mariasm-site` folder. The workflow runs automatically on changes to `main`.
 
-The website features 40 distinct videos, the latest 10 uploads, a 10-video Most Watched ranking, and owner-authorised photographs. Video selections and statistics are a dated editorial snapshot, not an automatically refreshed feed. Sources and dates are documented inside the archive and on the website.
+The website features 40 distinct videos, the latest 10 uploads, a 10-video Most Watched ranking, and owner-authorised photographs. Video selections and statistics are dated editorial snapshots. The Pages workflow refreshes the public Videos and Shorts tabs each morning; a push with `[youtube-refresh]` in its commit message also runs the targeted video refresh, preserving the previous published website if discovery fails. Sources and dates are documented inside the archive and on the website.
 
 MariaSM imagery is used for the owner's official project. No general open-source licence is granted for the photographs, channel branding or other third-party assets. See the source project's `SOURCES.md` for provenance.
