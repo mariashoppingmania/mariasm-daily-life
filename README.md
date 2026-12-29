@@ -12,4 +12,6 @@ The workflow in `.github/workflows/pages.yml` extracts the source archive, gener
 
 The website features 40 distinct videos, the latest 10 uploads, a 10-video Most Watched ranking, and owner-authorised photographs. Video selections and statistics are dated editorial snapshots. The Pages workflow refreshes the public Videos and Shorts tabs each morning; a push with `[youtube-refresh]` in its commit message also runs the targeted video refresh, preserving the previous published website if discovery fails. Sources and dates are documented inside the archive and on the website.
 
+Manual YouTube refresh requested: 29 December 2026 (Videos and Shorts).
+
 MariaSM imagery is used for the owner's official project. No general open-source licence is granted for the photographs, channel branding or other third-party assets. See the source project's `SOURCES.md` for provenance.
