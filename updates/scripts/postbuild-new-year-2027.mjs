@@ -91,7 +91,7 @@ const hero=`${start}
 <script id="ms-ny-script">(()=>{'use strict';const target=${JSON.stringify(target)};${countdown.toString().replace('function countdown','function countdown')}const root=document.getElementById('mariasm-new-year-2027');if(!root)return;const motion=root.querySelector('.ms-ny-motion');if(motion){motion.hidden=false;motion.addEventListener('click',()=>{const paused=root.classList.toggle('ms-ny-paused');motion.textContent=paused?'Resume fireworks':'Pause fireworks';});}const digits=[...root.querySelectorAll('[data-ny-part]')],status=root.querySelector('#ms-ny-status'),heading=root.querySelector('#ms-ny-title');let announced=false;function tick(){const state=countdown(Date.now());digits.forEach((node,i)=>node.textContent=String(state.values[i]).padStart(2,'0'));if(state.done&&!announced){announced=true;heading.textContent='Happy New Year, 2027!';status.textContent='May this new year bring you health, happiness and beautiful little moments. With love, MariaSM.';const clock=root.querySelector('.ms-ny-clock');clock.setAttribute('aria-label','New Year has arrived');clock.hidden=true;}return state.done;}if(!tick()){const timer=setInterval(()=>{if(tick())clearInterval(timer)},250);}})();</script>
 ${end}`;
 const footer='<aside class="ms-ny-footer" aria-label="New Year greeting"><span aria-hidden="true">✦</span><strong>Here’s to a beautiful 2027!</strong> Thank you for being part of the MariaSM story.<span aria-hidden="true">✦</span></aside>';
-const quick='<nav class="wrap shorts-jumps" id="mariasm-quick-watch" aria-label="Jump to MariaSM video collections or New Year celebration"><a class="text-link" href="#new">Latest videos ↓</a><a class="text-link" href="#shorts-new">Latest Shorts ↓</a><a class="text-link" href="#most-watched">Most watched videos ↓</a><a class="text-link" href="#shorts-most-watched">Most watched Shorts ↓</a><a class="text-link" href="#mariasm-new-year-2027">New Year countdown ↑</a></nav>';
+const quick='<nav class="wrap shorts-jumps" id="mariasm-quick-watch" aria-label="Jump to MariaSM video collections or New Year celebration"><a class="text-link" href="#new">Latest videos ↓</a><a class="text-link" href="#shorts-new">Latest Shorts ↓</a><a class="text-link" href="#most-watched">Most watched videos ↓</a><a class="text-link" href="#shorts-most-watched">Most watched Shorts ↓</a><a class="text-link" href="#mariasm-new-year-2027">New Year celebration ↑</a></nav>';
 
 export function decorate(html,rel){
   let out=html.replace(/\s*<!-- mariasm-advent-2026:start -->[\s\S]*?<!-- mariasm-advent-2026:end -->\s*/g,'\n')
@@ -103,7 +103,7 @@ export function decorate(html,rel){
     .replace(/<div class="ms-newyear-line" aria-hidden="true"><\/div>/g,'');
   const prefix='../'.repeat(rel.split('/').length-1);
   assert(/<\/head>/i.test(out),'Missing head: '+rel);
-  out=out.replace(/<\/head>/i,'<link rel="stylesheet" href="'+prefix+'assets/new-year-2027.css?v=20261225-fireworks"></head>');
+  out=out.replace(/<\/head>/i,'<link rel="stylesheet" href="'+prefix+'assets/new-year-2027.css?v=20261225-fireworks-20270101"></head>');
   out=out.replace(/(<body\b[^>]*>)/i,'$1<div class="ms-newyear-line" aria-hidden="true"></div>');
   out=out.replace(/<footer\b/i,footer+'<footer');
   if(rel==='index.html'){
