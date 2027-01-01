@@ -22,6 +22,7 @@ html{--ms-ny-gold:#d9b36b}
 .ms-ny-hero h2 em{font-weight:400;color:#ffe0a2}
 .ms-ny-hero .ms-ny-copy{font:400 clamp(13px,1.25vw,15px)/1.5 system-ui;max-width:500px;margin:9px 0 0;color:#f1e2d9}
 .ms-ny-year{font:400 clamp(19px,2.5vw,26px)/1 Georgia,serif;color:#f7d28a;margin:0 0 9px}
+.ms-ny-clock[hidden]{display:none}
 .ms-ny-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,.9vw,10px);max-width:480px;margin:0 auto 8px}
 .ms-ny-clock>div{min-width:0;padding:9px 2px 8px;border:1px solid #efd59b58;border-radius:10px;background:#fff3dd0d;box-shadow:inset 0 1px 0 #fff2}
 .ms-ny-clock strong{display:block;color:#fff4db;font:600 clamp(23px,3.2vw,37px)/1.05 system-ui;font-variant-numeric:tabular-nums}
@@ -83,14 +84,14 @@ const hero=`${start}
 <div class="ms-ny-timer">
 <div class="ms-ny-year" aria-hidden="true">2026 <span>✦</span> 2027</div>
 <div class="ms-ny-clock" role="timer" aria-label="Time remaining until New Year in Italy">${['Days','Hours','Minutes','Seconds'].map((label,i)=>'<div><strong data-ny-part="'+i+'">--</strong><span>'+label+'</span></div>').join('')}</div>
-<p class="ms-ny-note">Midnight in Italy · 1 January 2027 · CET (UTC+1) <button class="ms-ny-motion" type="button" aria-controls="ms-ny-fireworks" hidden>Pause fireworks</button></p>
-<p class="ms-ny-status" id="ms-ny-status" role="status">A new chapter is almost here.</p>
-<noscript><p class="ms-ny-note">Enable JavaScript for the live countdown.</p></noscript></div>
+<p class="ms-ny-note">1 January 2027 · Italy <button class="ms-ny-motion" type="button" aria-controls="ms-ny-fireworks" hidden>Pause fireworks</button></p>
+<p class="ms-ny-status" id="ms-ny-status" role="status">Wishing you a wonderful new chapter.</p>
+<noscript><p class="ms-ny-note">Happy New Year from MariaSM!</p></noscript></div>
 </section>
-<script id="ms-ny-script">(()=>{'use strict';const target=${JSON.stringify(target)};${countdown.toString().replace('function countdown','function countdown')}const root=document.getElementById('mariasm-new-year-2027');if(!root)return;const motion=root.querySelector('.ms-ny-motion');if(motion){motion.hidden=false;motion.addEventListener('click',()=>{const paused=root.classList.toggle('ms-ny-paused');motion.textContent=paused?'Resume fireworks':'Pause fireworks';});}const digits=[...root.querySelectorAll('[data-ny-part]')],status=root.querySelector('#ms-ny-status'),heading=root.querySelector('#ms-ny-title');let announced=false;function tick(){const state=countdown(Date.now());digits.forEach((node,i)=>node.textContent=String(state.values[i]).padStart(2,'0'));if(state.done&&!announced){announced=true;heading.textContent='Happy New Year, 2027!';status.textContent='May this new year bring you health, happiness and beautiful little moments. With love, MariaSM.';root.querySelector('.ms-ny-clock').setAttribute('aria-label','New Year has arrived');}return state.done;}if(!tick()){const timer=setInterval(()=>{if(tick())clearInterval(timer)},250);}})();</script>
+<script id="ms-ny-script">(()=>{'use strict';const target=${JSON.stringify(target)};${countdown.toString().replace('function countdown','function countdown')}const root=document.getElementById('mariasm-new-year-2027');if(!root)return;const motion=root.querySelector('.ms-ny-motion');if(motion){motion.hidden=false;motion.addEventListener('click',()=>{const paused=root.classList.toggle('ms-ny-paused');motion.textContent=paused?'Resume fireworks':'Pause fireworks';});}const digits=[...root.querySelectorAll('[data-ny-part]')],status=root.querySelector('#ms-ny-status'),heading=root.querySelector('#ms-ny-title');let announced=false;function tick(){const state=countdown(Date.now());digits.forEach((node,i)=>node.textContent=String(state.values[i]).padStart(2,'0'));if(state.done&&!announced){announced=true;heading.textContent='Happy New Year, 2027!';status.textContent='May this new year bring you health, happiness and beautiful little moments. With love, MariaSM.';const clock=root.querySelector('.ms-ny-clock');clock.setAttribute('aria-label','New Year has arrived');clock.hidden=true;}return state.done;}if(!tick()){const timer=setInterval(()=>{if(tick())clearInterval(timer)},250);}})();</script>
 ${end}`;
 const footer='<aside class="ms-ny-footer" aria-label="New Year greeting"><span aria-hidden="true">✦</span><strong>Here’s to a beautiful 2027!</strong> Thank you for being part of the MariaSM story.<span aria-hidden="true">✦</span></aside>';
-const quick='<nav class="wrap shorts-jumps" id="mariasm-quick-watch" aria-label="Jump to MariaSM video collections or New Year countdown"><a class="text-link" href="#new">Latest videos ↓</a><a class="text-link" href="#shorts-new">Latest Shorts ↓</a><a class="text-link" href="#most-watched">Most watched videos ↓</a><a class="text-link" href="#shorts-most-watched">Most watched Shorts ↓</a><a class="text-link" href="#mariasm-new-year-2027">New Year countdown ↑</a></nav>';
+const quick='<nav class="wrap shorts-jumps" id="mariasm-quick-watch" aria-label="Jump to MariaSM video collections or New Year celebration"><a class="text-link" href="#new">Latest videos ↓</a><a class="text-link" href="#shorts-new">Latest Shorts ↓</a><a class="text-link" href="#most-watched">Most watched videos ↓</a><a class="text-link" href="#shorts-most-watched">Most watched Shorts ↓</a><a class="text-link" href="#mariasm-new-year-2027">New Year countdown ↑</a></nav>';
 
 export function decorate(html,rel){
   let out=html.replace(/\s*<!-- mariasm-advent-2026:start -->[\s\S]*?<!-- mariasm-advent-2026:end -->\s*/g,'\n')
