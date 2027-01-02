@@ -16,3 +16,12 @@ assert(out.includes('href="fashion/index.html"'));
 assert(out.indexOf('id="mariasm-befana"')<out.indexOf('id="channel"'));
 assert.equal(decorate(out,'index.html'),out);
 });
+test('seven illustrated sweets including the local Adria tradition',async()=>{
+ const {illustratedArticle}=await import('./postbuild-new-year-2027.mjs');
+ const out=illustratedArticle();
+ const sweets=out.slice(out.indexOf('<section id="sweets">'),out.indexOf('</section>',out.indexOf('<section id="sweets">')));
+ assert.equal((sweets.match(/class="bf-sweet-photo"/g)||[]).length,7);
+ assert.equal((sweets.match(/AI illustration/g)||[]).length,3);
+ assert.equal((sweets.match(/CC BY-SA/g)||[]).length,4);
+ assert(sweets.includes('Bissòla adriese')&&sweets.includes('Regione Veneto'));
+});

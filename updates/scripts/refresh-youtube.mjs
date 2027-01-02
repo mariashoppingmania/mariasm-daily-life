@@ -13,6 +13,24 @@ const researchFile = path.join(path.dirname(file), 'video-research.json');
 const research = JSON.parse(fs.readFileSync(researchFile, 'utf8'));
 const handle = String(site.youtube || '').replace(/\/+$/, '');
 const today = new Date().toISOString().slice(0, 10);
+// A targeted publication can use a same-day, independently captured public
+// channel snapshot. Scheduled or ordinary builds continue to query YouTube.
+if (process.env.GITHUB_EVENT_NAME === 'push' && process.env.GITHUB_EVENT_PATH) {
+  const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8'));
+  if ((event.head_commit?.message || '').includes('[verified-youtube-snapshot]')) {
+    const valid = ids => ids.length===10 && new Set(ids).size===10 && ids.every(id=>/^[A-Za-z0-9_-]{11}$/.test(id));
+    const videos=research.latest?.map(v=>v.id)||[], shorts=research.shortsLatest?.map(v=>v.id)||[];
+    if (site.verifiedOn===today && site.shortsVerifiedOn===today && research.latestCheckedOn===today &&
+        research.shortsLatestCheckedOn===today && valid(videos) && valid(shorts) &&
+        JSON.stringify(videos)===JSON.stringify(site.newVideos) &&
+        JSON.stringify(shorts)===JSON.stringify(site.shortsLatest.map(s=>s.id))) {
+      console.log('[YouTube refresh] Publishing verified same-day public tab snapshot:',videos[0],shorts[0]);
+      process.exit(0);
+    }
+    console.warn('[YouTube refresh] Snapshot stale or incomplete; retrieving live data.');
+  }
+}
+
 const labels = {shopping:'Shopping finds', beauty:'Beauty & fragrance', accessories:'Watches & accessories', style:'Personal style', life:'Daily life & travel'};
 const duration = seconds => Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0') : '';
 
